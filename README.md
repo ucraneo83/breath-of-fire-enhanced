@@ -24,17 +24,16 @@ In scenes everybody moves exactly as on the SNES, also with B held.
 ## State
 
 Not finished. The first game has been played by script from New Game to its ending (the short one; the other needs the last dragon, still to be
-done). The second game's playthrough goes on: from New Game to Fort Nageur so far, about a quarter. What was tested, and what was not, stands in
-`docs/`. Both are tested in the snes9x core, the second game's build 13 also in Mesen.
+done). The second game's playthrough goes on: from New Game to the fall of Trout so far, about a third. What was tested, and what was not, stands in
+`docs/`. Both are tested in the snes9x core and in Mesen.
 
 | Game | Build | CRC-32 | Date | |
 |---|---|---|---|---|
-| Breath of Fire | 11 | 735E2505 | 2026-12-28 | latest finished build: companions keep up when one dashes |
+| Breath of Fire | 12 | 5D90FD28 | 2026-12-29 | latest finished build: the two notes only the GBA version shows can be read; a word that stood twice in one message is corrected |
 | Breath of Fire II | 13 | 13E74BF9 | 2026-12-29 | latest finished build: **build 12 and before had a serious fault, please replace them** (after a visit to a shop, people showed the Quick Save question instead of their words); no strip of odd dots under the battle window; dash in the air; a rare fight in 3 of 64 cases, as on the GBA |
 
-This source is ahead of both, so what you build from it has other checksums. New since then: the notes can be read and a word that stood twice in one
-message is corrected (first game); the first line of the battle window is whole in exact emulators such as Mesen too (second game). The questions of
-Quick Save are in our own words here.
+What you build from this source has other checksums: the questions of Quick Save are in our own words here, and for the second game the source is ahead of
+build 13 (the first line of the battle window is whole in exact emulators such as Mesen too).
 
 ## Building
 
