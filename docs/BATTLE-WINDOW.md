@@ -5,7 +5,7 @@ Layout approved by the maintainer on 2026-12-27.
 
 ## What the player sees
 - Four members in two rows of two: face (since build 10 without a frame, 15 x 23 dots; whose turn it is, or who is meant: the game's highlight behind the numbers), HP over a red bar, AP over
-  a green bar, ailments as the game's own icons beside the numbers.
+  a green bar, ailments as the game's own icons beside the numbers. A zombie keeps its HP number and has the icon in the level's place, as in the game (since build 15; before, the icon hid the number).
 - Choosing: the command menu where it was; the name and level of the one who chooses at the right.
 - Acting: names and levels at the right; the enemy's window (name and bar) as on the SNES.
 - Spell and item lists, enemy choice, rewards: the game's own windows, unchanged.

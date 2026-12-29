@@ -445,12 +445,7 @@ Panel:                          ; one member: Y = the battle record, !P = 0, 2, 
 +   ldy.w !REC : lda.w $0045,y : bit.w #$0008 : beq + : lda.w #$20F4 : jsr Icon
 +   ldy.w !REC : lda.w $0045,y : bit.w #$0010 : beq + : lda.w #$20F6 : jsr Icon
 +   ldx.w !POS : ldy.w !REC
-    lda.w $0045,y : bit.w #$0040 : beq .lives
-    lda.w #$20F2 : sta.w $0006,x : inc : sta.w $0008,x
-    bra .bar
-.lives
-    lda.w $0048,y : jsr Number
-.bar
+    lda.w $0048,y : jsr Number      ; a zombie ($45 bit $40) keeps its number: the game marks it in the level's place
     ldy.w !REC : lda.w $0071,y : and.w #$007F : sta.w !Q     ; the game's bar, which moves: 0-64
     asl : clc : adc.w !Q : lsr #3 : bne + : lda.w !Q : beq + : lda.w #1
 +   sta.w !Q

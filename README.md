@@ -30,7 +30,7 @@ done). The second game's playthrough goes on: from New Game to the whale and the
 | Game | Build | CRC-32 | Date | |
 |---|---|---|---|---|
 | Breath of Fire | 12 | 5D90FD28 | 2026-12-29 | latest finished build: the two notes only the GBA version shows can be read; a word that stood twice in one message is corrected |
-| Breath of Fire II | 14 | ED50BC81 | 2026-12-29 | latest finished build: in fights with a moving background the background no longer flickers through the battle window. **Build 12 and before had a serious fault, please replace them** (after a visit to a shop, people showed the Quick Save question instead of their words) |
+| Breath of Fire II | 15 | EE20AE55 | 2026-12-29 | latest finished build: a hero turned into a zombie keeps the HP number in the battle window (build 14, ED50BC81: in fights with a moving background it no longer flickers through the window). **Build 12 and before had a serious fault, please replace them** (after a visit to a shop, people showed the Quick Save question instead of their words) |
 
 What you build from this source has other checksums: the questions of Quick Save are in our own words here. Otherwise it is these builds.
 
