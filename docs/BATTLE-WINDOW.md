@@ -36,4 +36,15 @@ Since build 11 the places are others (`F3:0000`-`F5:2FFF`): docs/FAN-bof2.md.
 | timing | every HP change of a 3,000-frame battle against the original | the same frames |
 | Mesen | the demo battle | looked at |
 
+Since the retranslation is the base (build 11) the first two and the item test do not reach the demo battle any more; they say nothing now.
+Their successor, in a real fight of the scripted playthrough (2026-12-29, build 14): all 69 scenes, every frame from the opening on: battle
+picture seen through the window, anything below the window. Fan patch 0 faults, build 13 six scenes ($2E0, $2EE, $2F0, $2F2, $2F7, $2FB), build 14 none.
+
+## Lessons of build 14
+- Moving battle backgrounds keep a second picture below the first (rows 21 on): the picture layer must be off, or on the game's scroll value, behind
+  every window that is not ours.
+- The copy is laid out inside the split; in heavy fights it ends after the frame does. So: set the layers before it, skip the split's own end when
+  the next frame has begun, send a finished copy before beginning another.
+- Some spells stop the line tables shortly before the screen's end: nothing may depend on a value set after line 208.
+
 Not tested: a normal playthrough, a real union (Shaman) in battle, dragon transformations, every spell.

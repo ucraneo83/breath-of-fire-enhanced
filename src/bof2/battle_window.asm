@@ -43,6 +43,7 @@
 !PAL    = !S+128                ; 64 bytes: the two palettes
 !SAVED  = !S+80                 ; the game's line table, 38 bytes
 !DIGIT  = !S+118                ; the cell of a 0 in the member's colour
+!SPLIT  = !S+120                ; 1: the split of this very picture is going on (0 when the next frame has begun)
 
 assert read4($C01182) == $2F309BA5 && read2($C01186) == $2DF0, "window upload differs"
 assert read4($C011AE) == $0B8D01A9 && read1($C011B3) == $64, "window upload end differs"
@@ -56,16 +57,19 @@ org $C011AE : jsl NmiAfter : nop #3
 org $C01619 : jsl IrqHook : nop #2
 org $C00FAC : jsl NmiFirst : nop
 ; the retranslation ends the split with the text's layer alone (C0:FDA7: LDA #$04 / STA $00212C); ours needs the faces' layer too
-assert read4($C0FDA7) == $2C8F04A9 && read2($C0FDAB) == $0021, "end of the split differs"
-org $C0FDA7 : jsl Layers : nop #2
-; its table for the picture layer's height (HDMA channel 6) moves that layer behind the window, for a see-through menu that it has
-; switched off. The faces are on this layer: no move
-assert read4($C6AC62) == $1000CB38, "table of the picture layer differs"
-org $C6AC63 : dw 0
-; the lines below the window (212 on) get the battle picture's own height back (C8:C73A): in a fight whose picture stands off its place,
-; as the Harpies' on Mt. Fubi, a strip of old video memory showed there. The table's 0 stays
-assert read4($C8C74D) == $7EFE418F && read4($C8C755) == $7EFE4A8F, "table of the picture layer differs"
-org $C8C755 : nop #4
+assert read4($C0FD9D) == $7E03E1AF && read4($C0FDA1) == $308F0F29 && read4($C0FDA5) == $04A90021 && read4($C0FDA9) == $00212C8F, "end of the split differs"
+org $C0FD9D : jsl Layers : bra + : nop #10
++
+assert pc() == $C0FDAD, "end of the split differs"
+; its table for the picture layer's height (HDMA channel 6, $7EFE40): two entries for the battle picture, one for the window's lines
+; (156-211: 203, a place with nothing on it, for the picture is not to be seen there) and one for the lines below. While OUR window is
+; shown the last two are 0, for the faces are on this layer (their map has nothing below them); with any other window they stay the
+; game's. (Up to build 13 they were 0 always: where the battle picture is a moving one, as in the whale's stomach, its second picture,
+; kept below the first, flickered through the other windows.) The routine that builds the table is replaced as a whole, so that the
+; HDMA never meets a half-made one
+assert read4($C8C73A) == $BF0010A2 && read4($C8C742) == $CA7EFE3F && read4($C8C74D) == $7EFE418F && read4($C8C758) == $6020E27E, "table of the picture layer differs"
+assert read4($C6AC5C) == $1D00007F && read4($C6AC60) == $CB380000 && read4($C6AC64) == $00001000 && read4($C6AC68) == 0, "values of the picture layer differ"
+org $C8C73A : jsl PictureTable : rts
 ; the blue of its battle window is added to the picture layer too (math $23 for the lines of the window): not to ours
 !line = 2
 while !line < 33
@@ -112,6 +116,7 @@ Status:                         ; carry: the status window is in the game's buff
 ; ---------------------------------------------------------------------------------------------------- interrupts
 NmiFirst:                       ; also when the main program is late; A 8 bits, X/Y 16, dp 0
 -   lda.w $4210 : bpl -                             ; what stood here
+    lda.b #0 : sta.l $7E0000+!SPLIT                 ; (this may interrupt the copy in the split of the picture before)
     rep #$20 : lda.l $7E0000+!MODE : cmp.w #!M : sep #$20 : bne .out
     lda.l $7E0000+!SC1 : sta.w $2107
     lda.b $C9 : sta.w $210D : lda.b $CA : sta.w $210D
@@ -139,16 +144,32 @@ NmiBefore:                      ; A 8 bits, X 16, dp 0; out: carry = no upload t
 
 NmiAfter:                       ; the same; the game's DMA is set up, but not started
     phx : phy
-    jsr Status : bcc .off
-    rep #$20 : lda.l $7E0000+!READY : cmp.w #!M : sep #$20 : bne .late
+    jsr Status : bcs + : jmp .off
++
+    rep #$20 : lda.l $7E0000+!READY : cmp.w #!M : sep #$20 : beq + : jmp .late
++
     ldx.w #19*64 : stx.w $4305                      ; the game's lines above the window only: less to send than
     lda.b #1 : sta.w $420B                          ; without us, or the window's effects miss the frame's start
     ldx.w #$5C00+19*32 : stx.w $2116
     ldx.w #!OV : stx.w $4302
-    ldx.w #11*64 : stx.w $4305
+    ldx.w #10*64 : stx.w $4305
+    lda.b #1 : sta.w $420B
+    ldx.w #$5C00+30*32 : stx.w $2116                ; the last bar, shown under the last number, from line 30
+    ldx.w #64 : stx.w $4305
+    lda.b #1 : sta.w $420B
+    ; and line 29 empty: it follows the frame, for the lines below the window. (Up to build 13 the empty line had a scroll value of
+    ; its own from line 216 on; some spells stop the line tables before that, and the last bar showed there again)
+    ldx.w #$5C00+29*32 : stx.w $2116
+    lda.b #$09 : sta.w $4300
+    ldx.w #Zero : stx.w $4302 : lda.b #bank(Zero) : sta.w $4304
+    ldx.w #64 : stx.w $4305
     lda.b #1 : sta.w $420B
     jsr TableOurs
-    rep #$20 : lda.w #!M : sta.l $7E0000+!MODE : sep #$20
+    rep #$20 : lda.w #!M : sta.l $7E0000+!MODE
+    lda.w #0 : sta.l $7E0000+!READY                 ; sent
+    jsr PictureHere : bne +
+    lda.w #0 : sta.l $7EFE47 : sta.l $7EFE4A
++   sep #$20
     lda.b $9B : cmp.l $7E0000+!SEEN : bne .again
     stz.b $9B : bra .out
 .late
@@ -164,6 +185,7 @@ NmiAfter:                       ; the same; the game's DMA is set up, but not st
     rtl
 
 IrqHook:                        ; A 8 bits, X/Y 16, dp anything; line 151 of 224 has begun
+    lda.b #1 : sta.l $7E0000+!SPLIT
     rep #$20 : lda.l $7E0000+!MODE : cmp.w #!M : sep #$20 : bne .game
     ; first, for there is little time: palettes 2 and 3, below, at the window's first lines. The main
     ; program does not use DMA channel 0 while interrupts are on (the frame interrupt does).
@@ -194,14 +216,21 @@ IrqHook:                        ; A 8 bits, X/Y 16, dp anything; line 151 of 224
     bra .laid
 .game
     stz.w $2111 : stz.w $2111
-    jsr Status : bcc .out
+    lda.b #$04 : sta.w $212C                        ; the retranslation's end of the split does this, but only after our
+    jsr Status : bcc .out                           ; long copy: the battle picture stood in the window until then
 .laid
+    lda.l $7E03E1 : and.b #$0F : sta.w $2130        ; the same
     lda.w $009B : beq .out : bmi .out
+    ; a finished copy goes out first, before the next one is begun. In a fight with much going on (Munmar) it is ready only after
+    ; the frame's end; begun again in every frame, it was never sent
+    rep #$20 : lda.l $7E0000+!READY : cmp.w #!M : sep #$20 : beq .out
     jsr Compose
 .out
     rtl
 
-Layers:                         ; A 8 bits; any data bank
+Layers:                         ; A 8 bits; any data bank; instead of the game's $2130 and $212C at the end of the split
+    lda.l $7E0000+!SPLIT : beq .no                  ; too late: this would hit the middle of the next picture
+    lda.l $7E03E1 : and.b #$0F : sta.l $002130
     rep #$20 : lda.l $7E0000+!MODE : cmp.w #!M : sep #$20 : bne .text
     jsr Status : bcc .text
     lda.b #$05 : bra .set
@@ -209,7 +238,7 @@ Layers:                         ; A 8 bits; any data bank
     lda.b #$04
 .set
     sta.l $00212C
-    rtl
+.no rtl
 
 ; ---------------------------------------------------------------------------------------------------- the line table
 ; the window's scroll table (HDMA channel 7, $7E3C00): count, pointer; ours replaces it from line 151 on
@@ -243,10 +272,34 @@ TableGame:                      ; also: our layout is off
     lda.w !SAVED,y : sta.w $3C00,x : inx #2 : iny #2 : cpy.w #38 : bne .copy
 .gone
     plb
+    jsr PictureHere : bne .off
+    lda.w #203 : sta.l $7EFE47 : lda.l $7E00CB : sta.l $7EFE4A
 .off
     lda.w #0 : sta.l $7E0000+!MODE : sta.l $7E0000+!READY : sta.l $7E0000+!FDONE
     sep #$20
     rts
+
+PictureHere:                    ; A 16 bits; Z: the picture layer's table is the game's battle table
+    lda.l $7EFE46 : and.w #$00FF : cmp.w #$0038 : bne .no
+    lda.l $7EFE49 : and.w #$00FF : cmp.w #$0010
+.no rts
+
+PictureTable:                   ; A 8 bits, X/Y 16; out the same, X = 0
+    lda.b #$7F : sta.l $7EFE40 : lda.b #$1D : sta.l $7EFE43
+    lda.b #$38 : sta.l $7EFE46 : lda.b #$10 : sta.l $7EFE49
+    rep #$20
+    lda.w #0 : sta.l $7EFE4C : sta.l $7EFE4E
+    lda.l $7E00CB : sta.l $7EFE41 : sta.l $7EFE44
+.again
+    lda.l $7E0000+!MODE : tax : cpx.w #!M : beq .ours
+    lda.w #203 : sta.l $7EFE47 : lda.l $7E00CB : sta.l $7EFE4A
+    bra .check
+.ours
+    lda.w #0 : sta.l $7EFE47 : sta.l $7EFE4A
+.check                          ; the frame's interrupt may have changed the window meanwhile
+    txa : cmp.l $7E0000+!MODE : bne .again
+    ldx.w #0 : sep #$20
+    rtl
 
 Lines:                          ; from line 151: 37 bytes
     db 5 : dw $3C80             ; 151 the frame (0)
@@ -257,13 +310,13 @@ Lines:                          ; from line 151: 37 bytes
     db 8 : dw !VAL+8            ; 183
     db 4 : dw !VAL+10           ; 191
     db 8 : dw !VAL+12           ; 195
-    db 4 : dw !VAL+14           ; 203 the last bar, kept in line 29 of the map
+    db 4 : dw !VAL+14           ; 203 the last bar, kept in line 30 of the map
     db 1 : dw !VAL+16           ; 207 an empty line
     db 8 : dw $3C88             ; 208 the frame (15)
-    db 40 : dw !VAL+18          ; 216 empty lines
+    db 40 : dw !VAL+18          ; 216 empty lines: goes on with line 29
     db 0
 Values:
-    dw 8,9,12,13,16,17,20,29,-49,23
+    dw 8,9,12,13,16,17,20,37,-49,15
 
 ; ---------------------------------------------------------------------------------------------------- the faces
 FacesUp:                        ; in vertical blank, A 8 bits = the part, X/Y 16
@@ -337,7 +390,7 @@ while !col < 26
 endwhile
 .menu1
     txa : sec : sbc.w #64 : tax : bmi + : jmp .empty
-+   ldx.w #62                                       ; line 29, shown under the last number
++   ldx.w #62                                       ; the last bar, sent to line 30, shown under the last number
 -   lda.w !OV+7*64,x : and.w #$E3FF : sta.w !OV+10*64,x : dex #2 : bpl -
 
     ldx.w #0
