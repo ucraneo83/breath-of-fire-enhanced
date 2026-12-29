@@ -238,6 +238,11 @@ Layers:                         ; A 8 bits; any data bank; instead of the game's
     lda.b #$04
 .set
     sta.l $00212C
+    ; the frame's interrupt may have come between the question above and here (after a long copy; with the same digits in the window that
+    ; is so in every picture): then this was the next picture's, which stood there without heroes. Its values once more
+    lda.l $7E0000+!SPLIT : bne .no
+    lda.l $7E00C7 : sta.l $00212C
+    lda.l $7E03E1 : sta.l $002130
 .no rtl
 
 ; ---------------------------------------------------------------------------------------------------- the line table
