@@ -1,0 +1,17 @@
+# the user's own files and everything made from them
+roms/
+base/
+build/
+release/
+*.sfc
+*.smc
+*.gba
+*.ips
+*.bps
+*.srm
+*.state
+*.st
+*.bin
+*.png
+_one.asm
+__pycache__/

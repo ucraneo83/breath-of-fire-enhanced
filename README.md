@@ -1,0 +1,83 @@
+# Breath of Fire I & II - Enhanced
+
+Two patches in source form for the Super Nintendo games **Breath of Fire** and **Breath of Fire II**. Pictures and sound stay those of
+the SNES; balance and comfort come from the Game Boy Advance versions; the English scripts are those of two fan projects.
+
+**This repository holds source code only.** There is no ROM in it, no ready patch, no text and no pictures of the games, and nothing of
+the two fan scripts. You build the games from your own files.
+
+## What is new
+
+| | Breath of Fire | Breath of Fire II |
+|---|---|---|
+| Balance of the GBA version | bosses and story battles have a quarter less HP and defence; 12 safe checks instead of 8 after a battle on the world map; the P.Bug poisons less often | EXP x 2, zenny x 3, half the encounters, 12 safe checks instead of 4 after a battle |
+| Dash | hold B, or always (option "Dash: Auto") | the same, also in the air (in testing) |
+| Quick Save | from the menu, in a place of its own; used once | the same |
+| Shops | an arrow and the difference to what is worn, under each hero who can wear the thing | the same |
+| Things only the GBA version has | S.Arms, S.Armor, S.Shld, S.Helm as rare finds; the two notes can be read | Marlin, two beans, three Soul pieces: rare finds and one shop |
+| Battle window | as on the SNES | faces and HP / AP bars, made from your own GBA ROM |
+| Title | ENHANCED ribbon in the logo's own colours | the same |
+| Script | "War of the Goddess" by FlamePurge | retranslation by Ryusui and d4s |
+
+In scenes everybody moves exactly as on the SNES, also with B held.
+
+## State
+
+Not finished. The first game has been played by script from New Game to the point where all eight heroes are together (Mogu joins); the rest, up to
+the ending, is still to be played. The second game's playthrough has not begun. What was tested, and what was not, stands in `docs/`.
+
+| Game | Build | CRC-32 | Date | |
+|---|---|---|---|---|
+| Breath of Fire | 11 | 735E2505 | 2026-12-28 | latest finished build: companions keep up when one dashes |
+| Breath of Fire II | 12 | B3CBA36D | 2026-12-28 | latest finished build: ribbon on the new title, shop comparison |
+
+This source is ahead of both, so what you build from it has other checksums. New since then: the notes can be read and a word that stood twice in one
+message is corrected (first game); dash in the air and a slightly rarer fight in four areas, as on the GBA (second game); the questions of Quick Save
+are in our own words.
+
+## Building
+
+You need Linux or WSL, Python 3 and [asar](https://github.com/RPGHacker/asar) 1.91, on the path or named in `ASAR`. For the tests also numpy, Pillow and
+the libretro cores of snes9x and mGBA (`GBA_BIOS_DIR` = folder with your own GBA BIOS).
+
+Put your own files here. None of them may ever be committed (`.gitignore` keeps them out):
+
+| File | SHA-1 |
+|---|---|
+| `roms/bof1/snes/Breath of Fire (USA).sfc` | `b8a9e3023b92e0f4139428f6d7a9e0f9db70f60e` |
+| `roms/bof1/gba/Breath of Fire (USA).gba` | `b30533f68037b47d5439bab0182169e4a643a38d` |
+| `roms/bof2/snes/Breath of Fire II (USA).sfc` | `1f7707e606b7e9fa8fb3908bbddfcb5dea93d776` |
+| `roms/bof2/gba/Breath of Fire II (USA).gba` | `d35e452d467093c4a788d290a65adf05a4270343` |
+| `base/fan/bof1/BoFI_WotG_106.ips`, from the author's page (below) | `68ef9450a0cbad9f9b46b6ca016142c38b47f647` |
+| `base/fan/bof2/Breath of Fire 2 Retranslation (v1.2b).ips`, from the author's page (below) | `bc516c23dab44b9eeb2c68ab2e4d784c7b4b1e8f` |
+
+```
+bash tools/build_bof1.sh     # -> build/bof1.sfc
+bash tools/build_bof2.sh     # -> build/bof2.sfc
+```
+
+Each ends with `OVERLAP PASS`: no two of our files write to the same place. **Do not pass the built games on.** They hold Capcom's work and the
+fans' scripts, which have terms of their own.
+
+## Where things are
+
+`src/bof1`, `src/bof2`: the patches, one file for each feature. `tools`: what the build needs. `tools/emu`: tests in an emulator; most start from saved
+states made while playing, which are not here because they hold the games' memory. `tools/survey`: how the versions were compared. `docs`: what was found.
+
+## Credits
+
+- **Breath of Fire** and **Breath of Fire II** are © Capcom. This project has no connection with Capcom.
+- **Breath of Fire: War of the Goddess** 1.06, script by **FlamePurge**; script expansion, tools and letter tiles by **Justin3009**; font from **Ryusui**'s
+  retranslation. Its readme names more helpers. Its terms: no commercial use of any kind. https://www.romhacking.net/hacks/6611/
+- **Breath of Fire II retranslation** 1.2b by **Ryusui** (script) and **d4s** (program). Its terms: to be passed on only with its readme.
+  https://www.romhacking.net/translations/1384/
+- **rages4calm/BreathOfFire2-Disassembly** (GPL-3.0): many addresses of the second game were found with it. It builds on **Azarem/gaia-core**
+  (GPL-3.0). https://github.com/rages4calm/BreathOfFire2-Disassembly
+- **asar** by its authors; **snes9x** and **mGBA** for the tests.
+
+What this project adds was built with Claude, from Anthropic, under the maintainer's supervision.
+
+## Licence
+
+What this project adds is under the GNU General Public License, version 3 (`LICENSE`), as is the disassembly it was made with. This covers neither the
+games nor the two fan scripts.
