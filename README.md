@@ -11,7 +11,7 @@ the two fan scripts. You build the games from your own files.
 | | Breath of Fire | Breath of Fire II |
 |---|---|---|
 | Balance of the GBA version | bosses and story battles have a quarter less HP and defence; 12 safe checks instead of 8 after a battle on the world map; the P.Bug poisons less often | EXP x 2, zenny x 3, half the encounters, 12 safe checks instead of 4 after a battle |
-| Dash | hold B, or always (option "Dash: Auto") | the same, also in the air (in testing) |
+| Dash | hold B, or always (option "Dash: Auto") | the same, also in the air |
 | Quick Save | from the menu, in a place of its own; used once | the same |
 | Shops | an arrow and the difference to what is worn, under each hero who can wear the thing | the same |
 | Things only the GBA version has | S.Arms, S.Armor, S.Shld, S.Helm as rare finds; the two notes can be read | Marlin, two beans, three Soul pieces: rare finds and one shop |
@@ -23,24 +23,26 @@ In scenes everybody moves exactly as on the SNES, also with B held.
 
 ## State
 
-Not finished. The first game has been played by script from New Game to the point where all eight heroes are together (Mogu joins); the rest, up to
-the ending, is still to be played. The second game's playthrough has not begun. What was tested, and what was not, stands in `docs/`.
+Not finished. The first game has been played by script from New Game to its ending (the short one; the other needs the last dragon, still to be
+done). The second game's playthrough goes on: from New Game to Fort Nageur so far, about a quarter. What was tested, and what was not, stands in
+`docs/`. Both are tested in the snes9x core, the second game's build 13 also in Mesen.
 
 | Game | Build | CRC-32 | Date | |
 |---|---|---|---|---|
 | Breath of Fire | 11 | 735E2505 | 2026-12-28 | latest finished build: companions keep up when one dashes |
-| Breath of Fire II | 12 | B3CBA36D | 2026-12-28 | latest finished build: ribbon on the new title, shop comparison |
+| Breath of Fire II | 13 | 13E74BF9 | 2026-12-29 | latest finished build: **build 12 and before had a serious fault, please replace them** (after a visit to a shop, people showed the Quick Save question instead of their words); no strip of odd dots under the battle window; dash in the air; a rare fight in 3 of 64 cases, as on the GBA |
 
 This source is ahead of both, so what you build from it has other checksums. New since then: the notes can be read and a word that stood twice in one
-message is corrected (first game); dash in the air and a slightly rarer fight in four areas, as on the GBA (second game); the questions of Quick Save
-are in our own words.
+message is corrected (first game); the first line of the battle window is whole in exact emulators such as Mesen too (second game). The questions of
+Quick Save are in our own words here.
 
 ## Building
 
 You need Linux or WSL, Python 3 and [asar](https://github.com/RPGHacker/asar) 1.91, on the path or named in `ASAR`. For the tests also numpy, Pillow and
 the libretro cores of snes9x and mGBA (`GBA_BIOS_DIR` = folder with your own GBA BIOS).
 
-Put your own files here. None of them may ever be committed (`.gitignore` keeps them out):
+Put your own files here, without a copier header (CRC-32 of the SNES games: C788B696 and 67CDACC5). None of them may ever be committed
+(`.gitignore` keeps them out):
 
 | File | SHA-1 |
 |---|---|

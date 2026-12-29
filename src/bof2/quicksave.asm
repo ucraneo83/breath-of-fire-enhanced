@@ -13,6 +13,8 @@
 !WIN = $0EB0                    ; window record used for the questions
 !YES = $060C                    ; cells of the two words
 !NO = $061C
+!MARK = $7E4BCE                 ; $B0F2 = "Save" was chosen. State $10 also ends the shops, with anything in $01 (up to build 12 that
+                                ; asked the question after a visit to a shop, in the place of what people say)
 
 assert read1($C0FFD8) == $03 && read4($C01651) == $316000DF, "save memory differs"
 assert read2($C021D8) == $2205, "title states differ"
@@ -41,7 +43,7 @@ org $C37801 : dw 7                      ; eight lines
 org $C37885 : dw 7
 org $C38A2C : dw 7
 
-org $C38A88 : jsl SaveState : nop       ; state $10 = End; with $01 set it is ours. Was LDA #$0F / TRB $00C5
+org $C38A88 : jsl SaveState : nop       ; state $10 = End; with our mark set it is ours. Was LDA #$0F / TRB $00C5
 org $C38A24 : jsl MenuLine              ; the menu comes back on the line it left. Was LDA #$04 (Swch) / STA $11
 
 org $C09878 : dw $C700                    ; in bank C5
@@ -224,6 +226,7 @@ MenuChoice:                             ; A = line; $00 = state = line * 2 + 4, 
     stz $01
     rtl
 .save                                   ; first some frames of the game's own loop: the figure goes away
+    lda.b #$F2 : sta.l !MARK : lda.b #$B0 : sta.l !MARK+1
     lda.b #$10 : trb $03
     sta $00
     lda.b #$08 : sta $01
@@ -234,23 +237,26 @@ MenuLine:
     rtl
 
 SaveState:
-    lda $01 : bne .ours
+    rep #$20 : lda.l !MARK : cmp.w #$B0F2 : sep #$20 : beq .ours
     lda.b #$0F : trb.w $00C5
     rtl
 .ours
     dec $01
     lda $01 : cmp.b #$01 : bne .skip
+    lda.b #$00 : sta.l !MARK
     jsl Valid : bcc .free
     ldx.w #TxtOver : bra .ask
 .free
     ldx.w #TxtSave
 .ask
+    lda.w $00C6 : pha : ora.b #$08 : sta.w $00C6     ; the text's layer in front of the faces (the third one stands where the window is)
     jsr Window : jsr Ask
     bcc .back
     jsl Write
     ldx.w #TxtDone : jsr Next : jsr Wait
     jml $C00D54                         ; BootGame, as after the demo. The retranslation shows its flame title only after switching on: file menu
 .back
+    pla : sta.w $00C6
     lda.b #$0C : sta $00                ; draws the whole menu again ($C389C3)
     lda.b #$04 : sta $01
 .skip                                   ; over the rest of the End state, to its RTS

@@ -291,3 +291,9 @@ developers'. Not taken.
 and 960 on the GBA (which has some code twice). Actions after conversations: SNES `C7:E500`-`EFFF`, GBA table `0x081341F0`. The same flags are set, cleared
 and tested, but for the place above and one test on the GBA (`1D` in area `0E`, `0x0803956C`) that only changes how a figure is drawn. A scene or quest
 that only the GBA has would need a flag or a fight of its own: **there is none**. Not covered: places that compute the number (about 60 on each side).
+
+## Breath of Fire: where the fusions work (2026-12-28, read in the SNES ROM)
+
+The four forms need these partners beside Danq (Karn), table `81:EFF6`: Shin Gary and Gobi, Debo Bild and Gobi, Doof Gary and Bild, Puka all three.
+The second form (Debo) works on the sea floor only, the third (Doof) everywhere but there (`83:8A4E` in battle, `87:CA79` in the menu, bit 4 of
+`$0DE1`); elsewhere the game says that the form cannot be fused now. Our build leaves this as it is.

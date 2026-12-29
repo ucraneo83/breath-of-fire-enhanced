@@ -62,6 +62,10 @@ org $C0FDA7 : jsl Layers : nop #2
 ; switched off. The faces are on this layer: no move
 assert read4($C6AC62) == $1000CB38, "table of the picture layer differs"
 org $C6AC63 : dw 0
+; the lines below the window (212 on) get the battle picture's own height back (C8:C73A): in a fight whose picture stands off its place,
+; as the Harpies' on Mt. Fubi, a strip of old video memory showed there. The table's 0 stays
+assert read4($C8C74D) == $7EFE418F && read4($C8C755) == $7EFE4A8F, "table of the picture layer differs"
+org $C8C755 : nop #4
 ; the blue of its battle window is added to the picture layer too (math $23 for the lines of the window): not to ours
 !line = 2
 while !line < 33
@@ -161,24 +165,30 @@ NmiAfter:                       ; the same; the game's DMA is set up, but not st
 
 IrqHook:                        ; A 8 bits, X/Y 16, dp anything; line 151 of 224 has begun
     rep #$20 : lda.l $7E0000+!MODE : cmp.w #!M : sep #$20 : bne .game
-    ; first, for there is little time: palettes 2 and 3, in the empty line above the window (scanline 152). The main
+    ; first, for there is little time: palettes 2 and 3, below, at the window's first lines. The main
     ; program does not use DMA channel 0 while interrupts are on (the frame interrupt does).
     ldx.w #$2200 : stx.w $4300
     ldx.w #!PAL : stx.w $4302
     lda.b #$7E : sta.w $4304
-    ldx.w #64 : stx.w $4305
     lda.w $213F : lda.w $2137 : lda.w $213D : cmp.b #152 : bcs .now         ; the line; usually 152 by now
 -   bit.w $4212 : bvc -
 -   bit.w $4212 : bvs -
 .now
-    lda.b #$80 : sta.w $2100
-    lda.b #32 : sta.w $2121
-    lda.b #1 : sta.w $420B
-    lda.w $12FB : sta.w $2100
     stz.w $210D : stz.w $210D : stz.w $210E : stz.w $210E
     lda.b #$2C : sta.w $2107
     stz.w $212E                                     ; the opening wipe is for the picture above
     stz.w $2111 : stz.w $2111                       ; what stood here
+    ; the colours, 16 bytes in each of four horizontal blanks (lines 152-155, the window's frame): with the screen switched off
+    ; for them, as up to build 13, an exact emulator shows half of the frame's first line black
+    lda.b #32
+.part
+    pha
+    ldx.w #16 : stx.w $4305
+-   bit.w $4212 : bvs -
+-   bit.w $4212 : bvc -
+    sta.w $2121
+    lda.b #1 : sta.w $420B
+    pla : clc : adc.b #8 : cmp.b #64 : bne .part
     jsr Status : bcc .out                           ; (another window: the faces stay off)
     lda.b #$05 : sta.w $212C                        ; BG3 and BG1
     bra .laid
