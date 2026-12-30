@@ -6,6 +6,10 @@ the SNES; balance and comfort come from the Game Boy Advance versions; the Engli
 **This repository holds source code only.** There is no ROM in it, no ready patch, no text and no pictures of the games, and nothing of
 the two fan scripts. You build the games from your own files.
 
+## AI disclosure
+
+What this project adds was written with Claude, an AI model from Anthropic, under the maintainer's supervision.
+
 ## What is new
 
 | | Breath of Fire | Breath of Fire II |
