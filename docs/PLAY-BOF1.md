@@ -43,8 +43,8 @@ low half of byte `$E` of its record (`8F:FD64`; 5 = Danq, 3 = rocks).
 
 ## The good ending: what it asks for
 
-Read in the code and then played by script in build 13 (`37B1E7F1`) on 2026-12-29, all but the last fight. The script
-refills the heroes' HP in fights it has to win, so this says nothing about how hard the trials are.
+Read in the code and then played by script in build 13 (`37B1E7F1`) on 2026-12-29, up to the END picture. The script
+refills the heroes' HP and raises their attack in fights it has to win, so this says nothing about how hard the trials and the last fight are.
 
 1. **Danq's four fusions**, each taught by a Shaman, Danq in front and not fused: Cheyenne (form 1) in Guntz behind the wardrobe of the Chief's house, area `8`;
    Debo (2) in Gust, area `B`; Lancru (3) in area `8F`, where Mogu digs at (181,103) on the world map; Pukagyul (4) in Bleak, area `A`: in the house `F4`
@@ -57,5 +57,7 @@ refills the heroes' HP in fights it has to win, so this says nothing about how h
 4. **The temples** look only into the bag (scripts from `90:C842`), Ryu in front: the second (146,235) wants the Sword, the third (116,85) the Armor.
 5. **Infinity**: with the third trial won and the Helm in the bag, Ease Cave (164,99), last room (area `9A`): Gobi in front dives from the steps at (200,1322); below, area `11B`,
    Ryu in front. In battle Infinity costs 60 AP and joins all four heroes.
+6. **Myria**, area `1B2`: answer No and fight; Infinity (60 AP needed) blasts the girl and shows her true form, which the four fight next. Its bar is empty long before the end:
+   31,000 HP (`$15CC`) stand behind it. Without Infinity the girl only offers her pact again.
 
 Mogu's digging places on the world map (`8A:FD32`): (72,162), (181,103), (277,75), (73,189), (91,377), (201,69).

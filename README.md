@@ -23,10 +23,9 @@ In scenes everybody moves exactly as on the SNES, also with B held.
 
 ## State
 
-Not finished. The first game has been played by script from New Game to its short ending; for the other one, everything up to the last fight
-has been played too (the last dragon form included, see `docs/PLAY-BOF1.md`), the fight itself is still to be done. The second game has been
-played by script from New Game to all three of its endings, two of them with the credits to the last picture. What was tested, and what was
-not, stands in `docs/`. Both are tested in the snes9x core and in Mesen.
+Not finished. Both games have been played by script from New Game to all their endings: the first to its short and its good one (what that one
+asks for: `docs/PLAY-BOF1.md`), the second to all three. Optional parts such as hunting, cooking and the shamans are still to be seen in play, and
+the sound is still to be compared. What was tested, and what was not, stands in `docs/`. Both are tested in the snes9x core and in Mesen.
 
 | Game | Build | CRC-32 | Date | |
 |---|---|---|---|---|
