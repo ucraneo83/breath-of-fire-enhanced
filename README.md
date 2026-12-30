@@ -25,8 +25,8 @@ In scenes everybody moves exactly as on the SNES, also with B held.
 
 Not finished. Both games have been played by script from New Game to all their endings: the first to its short and its good one (what that one
 asks for: `docs/PLAY-BOF1.md`), the second to all three. Of the optional parts, the shamans' unions, fishing, hunting,
-the settlers and all fusions were seen in play too; cooking is still to come, and
-the sound is still to be compared. What was tested, and what was not, stands in `docs/`. Both are tested in the snes9x core and in Mesen.
+the settlers and all fusions were seen in play too, the kitchen in a test copy; every song was compared with the
+original cartridge. Left: a last full audit and a play test by hand. What was tested, and what was not, stands in `docs/`. Both are tested in the snes9x core and in Mesen.
 
 | Game | Build | CRC-32 | Date | |
 |---|---|---|---|---|

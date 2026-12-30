@@ -33,8 +33,8 @@ What the battle window needed: the split ends with the text layer alone (`C0:FDA
 Saves: its files begin with another mark than the original's (`C1:8125`), so older ones count as empty; they stay in the save memory until a new
 game is saved over them. Left like that: its author says they do not fit.
 
-Open: the ENHANCED ribbon on its title (a program of its own, before the game); all chances of the drops counted again; spells, united heroes
-and all battle scenes in the window; a longer playthrough.
+What was open here (ribbon, drop chances, spells, united heroes, battle scenes, a longer playthrough) is done: builds 12 to 18 and the last section of
+`GBA-SURVEY.md`.
 
 ## Build 12 (2026-12-28)
 

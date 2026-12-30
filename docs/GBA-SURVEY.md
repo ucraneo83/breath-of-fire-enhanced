@@ -302,3 +302,27 @@ that only the GBA has would need a flag or a fight of its own: **there is none**
 The four forms need these partners beside Danq (Karn), table `81:EFF6`: Shin Gary and Gobi, Debo Bild and Gobi, Doof Gary and Bild, Puka all three.
 The second form (Debo) works on the sea floor only, the third (Doof) everywhere but there (`83:8A4E` in battle, `87:CA79` in the menu, bit 4 of
 `$0DE1`); elsewhere the game says that the form cannot be fused now. Our build leaves this as it is.
+
+## Both games: sound, spells, kitchen, held buttons (2026-12-30, builds 13 and 18)
+
+**Songs** (`tools/emu/songs.py`, `songs_cmp.py`): the original cartridge and our build start from the same saved state, a test copy asks each for
+every song by the game's own routine, and the sound chip's memory and 4.5 seconds of audio are compared. Breath of Fire: `01`, `02`, `10` and on;
+sample for sample the same or a match of about .98 and more; the sound chip's memory differs only by a few bytes that change while a song plays, and in the
+echo. Breath of Fire II: `10`-`40`, the whole list (`C1:8A21`): samples and song data the same, the audio starts up to 9 ms earlier or later (the
+original against itself, started one picture later, also gives other samples). Numbers outside the lists load program code as if it were sound; they
+are no songs. The sound effects were not played one by one. The GBA's sound was not taken over and not compared.
+
+**Breath of Fire II, spells `01`-`37`**, each cast by Ryu in a real fight and looked at: animation, command window and bars whole, no broken line at the
+bottom. Eight cannot be chosen in battle: four of the field (`1D`-`20`) and `0C` `0F` `27` `2A`; these four are grey in the bare retranslation too. The spells only
+monsters have (`38` and up) were seen in fights only, not one by one.
+
+**Kitchen:** no cook had moved into our town, so a test copy makes a cook of the smith: list, yes / no, foods taken from the bag, the dish kept until
+it is fetched (Charcoal, Belladonna, Lucky Charm seen). The cook's own words and the handing over were not seen.
+
+**Rare finds of Breath of Fire II** counted over all 65,536 states of the random number: 1 in 32, for the Soul gear 1 in 64 and 1 in 65; won in a fight,
+an M-Bean and the SoulArms lie in the bag as the right kind.
+
+**Held buttons:** up and down repeat in the item list and in shops of both games; Breath of Fire at the same pace as the bare rewrite.
+
+**Text of Breath of Fire:** message 343 is the only one of 1,792 that differs from the bare rewrite (our correction); seen on the screen. "This is the
+Scande" and "And as warrior" are the rewrite's own words.
