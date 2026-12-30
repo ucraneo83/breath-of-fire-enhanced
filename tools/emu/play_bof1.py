@@ -1,5 +1,5 @@
 """Plays Breath of Fire (SNES) by script: walks by the game's own map and rules, reads its messages, keeps every button in a movie.
-Needs build/bof1.sfc and numpy. States and the map of the world go to build/play (never commit). See docs/CLOUD-HANDOFF.md, stage 3.
+Needs build/bof1.sfc and numpy. States and the map of the world go to build/play (never commit). See docs/PLAY-BOF1.md.
 To go on from the recording: python3 tools/emu/replay_bof1.py tools/emu/movies/bof1.json.gz save now     then in Python
   from play_bof1 import *; g=Game("now"); g.go(0x88); print(g.explore(20)); g.save("next")
   go: to an area by all doors, trapdoors and panels known; explore: every room, chest and person; use_item, lead, until_phase: see below
