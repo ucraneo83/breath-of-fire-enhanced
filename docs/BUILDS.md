@@ -24,6 +24,7 @@ Fixed file names: `Breath of Fire - Enhanced.sfc`, `Breath of Fire II - Enhanced
 | 12 | 5D90FD28 | 2026-12-29 | The two notes only the GBA shows can be read (src/bof1/notes.asm); a word that stood twice in one message of the script is there once. Played by script to the ending; checked in Snes9x and Mesen |
 | 13 | 37B1E7F1 | 2026-12-29 | The letters of the ENHANCED ribbon are all equally thick now; N and A looked thin beside E and H (src/ribbon_letters.txt). Nothing else changed. Title checked in Snes9x and Mesen |
 | 14 | D3F1C3FF | 2026-12-30 | The shop's comparison keeps its numbers in memory nothing else uses (before, at the end of a buffer the game fills with tiles; no fault was seen). New words in the questions of Quick Save. Tested by saving and loading in the areas our saved states reach; old 8 KB save files; Snes9x and Mesen |
+| 15 | BEDDE0D8 | 2026-12-30 | Two slips of the script corrected (the user's wish): the guard at the Imperial Capital says its name without an article, and Seyra says "as a warrior". Nothing else changed. Both looked at on the screen; Quick Save, options, Snes9x and Mesen |
 
 ## Breath of Fire II (4,194,304 bytes)
 

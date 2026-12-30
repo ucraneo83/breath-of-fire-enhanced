@@ -81,5 +81,6 @@ tail `D0`, not `F0`; what using a thing does: SNES table `87:B954`, GBA `0x08150
 1437). They go through the SNES game's own steps for "cannot be used here" (`87:BAF4`) with another text. The wording is ours.
 Test: `tools/emu/test_notes_bof1.py`.
 
-One correction of ours in the rewrite's text (the user's wish, 2026-12-28): message 343, a word that stood there twice is there once
-(`tools/fan_base_bof1.py`). The whole script was searched for doubled words; the others have a name between them.
+Three corrections of ours in the rewrite's text (the user's wish; `tools/fan_base_bof1.py`): message 343, a word that stood there twice is there once
+(build 12); messages 1280 and 1368, an article too many before a city's name and one missing (build 15; the second one is two bytes longer and lies at
+`B5:8000`). The whole script was searched for doubled words; the others have a name between them.

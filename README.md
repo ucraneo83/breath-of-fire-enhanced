@@ -38,7 +38,7 @@ What was tested, and what was not, stands in `docs/`; all builds in `docs/BUILDS
 
 | Game | Build | CRC-32 | Date | |
 |---|---|---|---|---|
-| Breath of Fire | 14 | D3F1C3FF | 2026-12-30 | latest build: the shop comparison keeps its numbers in memory nothing else uses |
+| Breath of Fire | 15 | BEDDE0D8 | 2026-12-30 | latest build: two slips of the script corrected (build 14, D3F1C3FF: the shop comparison keeps its numbers in memory nothing else uses) |
 | Breath of Fire II | 19 | E8219A21 | 2026-12-30 | latest build, please replace older ones: **Quick Save** no longer leaves the party stuck in the Uparupa's cave (build 18 and before) or in a hunting ground (17 and before); the hero who led leads again after loading |
 
 What you build from this source is exactly these builds (since 14 and 19; the older ones had other words in the questions of Quick Save).

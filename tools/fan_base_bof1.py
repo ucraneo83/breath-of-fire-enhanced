@@ -45,6 +45,13 @@ def base(clean,ips):
     assert bytes(R[o+18:o+24])==bytes.fromhex("7F03DC0203DC") and R[e-1]==1 and R[f(0xB0,0x8000)+3*343:f(0xB0,0x8000)+3*343+3]==bytes.fromhex("89F7B0")
     R[o+18:e]=R[o+21:e]+bytes([1,1,1])                                  # three bytes less; the next message stays in its place
     R[0x1A8000:]=bytes(len(R)-0x1A8000)                                 # B5-BF: for our own code
+    # two more slips (the user's wish, 2026-12-30). A message begins where its three bytes in the list B0:8000 say and ends with 01
+    def message(n): p=f(0xB0,0x8000)+3*n; o=f(R[p+2],R[p]|R[p+1]<<8); return p,o,bytes(R[o:R.index(1,o)+1])
+    p,o,m=message(1280); assert m[:12]==bytes.fromhex("036A7F03F77F0911257F03F7")       # an article too many before the city's name
+    R[o:o+len(m)]=m[:3]+m[6:]+bytes([1,1,1])
+    p,o,m=message(1368); assert len(m)==144 and m.count(bytes.fromhex("81937F036F257F"))==1  # an article too few: two bytes more, so it moves to B5:8000
+    m=m.replace(bytes.fromhex("81937F036F257F"),bytes.fromhex("81937F817F036F257F"))
+    R[0x1A8000:0x1A8000+len(m)]=m; R[p:p+3]=bytes([0x00,0x80,0xB5])
     return R,n,B
 if __name__=="__main__":
     R,n,B=base(open(sys.argv[1],"rb").read(),open(sys.argv[2],"rb").read()); open(sys.argv[3],"wb").write(R)

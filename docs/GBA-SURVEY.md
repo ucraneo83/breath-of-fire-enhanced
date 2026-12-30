@@ -324,8 +324,8 @@ an M-Bean and the SoulArms lie in the bag as the right kind.
 
 **Held buttons:** up and down repeat in the item list and in shops of both games; Breath of Fire at the same pace as the bare rewrite.
 
-**Text of Breath of Fire:** message 343 is the only one of 1,792 that differs from the bare rewrite (our correction); seen on the screen. "This is the
-Scande" and "And as warrior" are the rewrite's own words.
+**Text of Breath of Fire:** message 343 is the only one of 1,792 that differs from the bare rewrite (our correction); seen on the screen. Since build
+15 messages 1280 and 1368 are corrected too.
 
 ## Quick Save in every area (2026-12-30, builds 14 and 19)
 
