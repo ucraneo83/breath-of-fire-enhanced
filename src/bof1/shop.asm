@@ -2,12 +2,13 @@
 ; The game lights the faces of those who can wear the thing under the cursor (87:F8D0) and shows the values before and after only under
 ; "trade in" (87:F4DA). Here the difference stands in the empty line under each lit face: an arrow up or down and a number, or "=".
 !SHOP   = $B7D000
-!ITEM   = $7E4FF0               ; work, not used by the game: it still holds the filling from power on when a shop opens: +0 the record of the thing
-!DIFF   = $7E4FF2
-!SIGN   = $7E4FF4
-!CELL   = $7E4FF6
-!COUNT  = $7E4FF8
-!MARK   = $7E4FFA               ; $B0F1: an item is being chosen (anything else after power on)
+!ITEM   = $7EFE40               ; work: +0 the record of the thing. No code and none of 707 saved states touches this place (up to build 13 it was $7E4FF0,
+                                ; the end of a buffer the game fills with tiles)
+!DIFF   = $7EFE42
+!SIGN   = $7EFE44
+!CELL   = $7EFE46
+!COUNT  = $7EFE48
+!MARK   = $7EFE4A               ; $B0F1: an item is being chosen (anything else after power on)
 !BRIGHT = $00B7                 ; the game's copy of the brightness
 !KINDS  = $8192F2               ; for every kind: start of its table in bank A7, bytes for each item
 !FACES  = $81FD80               ; places of the eight faces in the text's buffer $7E2000

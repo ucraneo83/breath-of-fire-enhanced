@@ -191,7 +191,7 @@ Quick Save, warns that starting from it deletes it and asks; No leads to the usu
 
 Breath of Fire II, found in play on 2026-12-30: the menu also opens in hunting grounds (areas `264`-`267`, `$0C86` = 7) and at fishing places
 (`$0C86` = 6). A save file cannot hold either; a Quick Save made in a hunting ground led into a void after loading. Since build 18 "Save" is grey
-and refused in both. As bird, frog or whale and in the flying town no menu opens; in the woods, fused and on the sea floor (first game) Quick
+and refused in both (more: last section). As bird, frog or whale and in the flying town no menu opens; fused and on the sea floor (first game) Quick
 Save and loading were tried and are right.
 
 Breath of Fire II (`src/bof2/quicksave.asm`, test `tools/emu/test_quicksave.py 2`):
@@ -326,3 +326,23 @@ an M-Bean and the SoulArms lie in the bag as the right kind.
 
 **Text of Breath of Fire:** message 343 is the only one of 1,792 that differs from the bare rewrite (our correction); seen on the screen. "This is the
 Scande" and "And as warrior" are the rewrite's own words.
+
+## Quick Save in every area (2026-12-30, builds 14 and 19)
+
+Asked for by the last audit: the places where it must be refused had been found by chance. For every area one of the saved states of the scripted
+playthroughs reaches (221 of the first game, 203 of the second), "Save" was chosen in the menu, the save memory given to a fresh title and loaded; place,
+leader, steps and picture were compared. In 6 and 10 of them no save is possible at that moment (scenes, battles, the end). Then the same for all 541 states of
+the second game in which the party stands on a map (the block written as the game does, without the menu), and for 382 of the first.
+
+- Breath of Fire: place, leader and steps the same everywhere. Rooms that a scene had dressed up (a wedding, a dinner, a ship leaving) come back as they
+  usually are, and what an area says or does on entering comes again. In the six such places that were played on, the party could walk on as before.
+- Breath of Fire II: place and steps the same everywhere but for these. **Leader:** loading put the first of the line in front; in the woods, where only one hero
+  can walk, the party stood still until L or R was pressed. Now the order of walking is kept (`Party` in `src/bof2/quicksave.asm`, at `C0:470A`).
+  **Area `188`**, the Uparupa's cave: after loading at the hole no step was possible; with one caught (key item `10`) entering starts a scene (let it go?)
+  that leaves its trap in front of the party, and after loading it stood on the party. No "Save" there now. In the cathedral (`127`) the sermon is heard again. The clock of a
+  timed room starts anew.
+- An older Quick Save from a hunting ground (`264`-`267`) or from `188`: loading now takes the place from the save file of the same number; without one, or
+  with one never saved since New Game (area `260`), the title does not offer it, and it stays.
+- Also: an old 8 KB save file loads from a cold start in both games; after a battle, a Quick Save and a console reset the start is the same as without them
+  (picture and the sound chip's memory, 26 seconds); in the first game a Herb from the first place of the bag works the same with Dash `Auto` and `Norm`.
+- Not covered: areas no saved state reaches, among them some with special door records, and every moment of the story in every area.

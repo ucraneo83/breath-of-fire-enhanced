@@ -18,12 +18,16 @@
 
 assert read1($C0FFD8) == $03 && read4($C01651) == $316000DF, "save memory differs"
 assert read2($C021D8) == $2205, "title states differ"
+assert read4($C18125) == $21533444 && read4($C18129) == $32464F42 && read4($C1813C) == $6AA06000 && read4($C0395F) == $813CBDAA, "save files differ"
 assert read4($C378D2) == $8504690A && read4($C378D6) == $60016400 && read2($C378B5) == $06C9, "menu choice differs"
 assert read4($C3A33C) == $C3A488BF && read2($C09878) == $BE36, "figure or menu text differs"
 assert read2($C37801) == $0006 && read2($C37885) == $0006 && read2($C38A2C) == $0006, "menu lists differ"
 assert read2($C37782) == $0058 && read2($C389D6) == $0058 && read2($C37793) == $0054 && read2($C389E7) == $0054, "menu windows differ"
 assert read4($C38A88) == $C51C0FA9 && read4($C38A24) == $118504A9 && read1($C38AB8) == $60, "menu states differ"
 assert read1($F53D00) == 0 && read4($F54500) == 0 && read4($C098D8) == 0 && read4($C185A4) == 0 && read4($C185A8) == 0 && read4($C185AC) == 0, "free space is in use"
+
+assert read4($C0470A) == $C3581322 && read4($C3581B) == $7E5054AF && read4($C35827) == $7E5054AF && read4($C35813) == $1000F40B, "party differs"
+org $C0470A : jsl Party                 ; was JSL $C35813: the party's records in the order of the line
 
 org $C0FFD8 : db $05                    ; 32 KB
 org $C01654 : db $30                    ; compare the first bank with itself
@@ -39,7 +43,7 @@ TitleState:
 org $C378D2                             ; ASL / ADC #$04 / STA $00: line number -> menu state
     jsl MenuChoice : rts : nop #3
 ; $0C86 in the menu: 3 usual, 6 a fishing place (only Items, Equip and End), 7 a hunting ground. A Quick Save made in a hunting ground
-; came back as a usual map: black below, no way out (up to build 17). So no Save there either.
+; came back as a usual map: black below, no way out (up to build 17). So no Save there either, nor in the area of NoSave.
 assert read4($C378A6) == $C90C86AD && read4($C377D0) == $C90C86AD && read4($C378E2) == $C90C86AD, "menu differs"
 org $C378A6
     jsl MayChoose : db $B0,$14          ; BCS $C378C0
@@ -70,6 +74,7 @@ org $C3A33C : jsl FigureY               ; the party's figure in the lower box
 org $F53D00
 ; ---- the block ---------------------------------------------------------------------------------------------------
 Signature: db "QSAVBOF2"
+FileMark:  db "D4S",$21,"BOF2"            ; as the game writes it, C1:8125
 
 Sum:                                    ; -> A 16-bit = sum of everything after it
     rep #$30
@@ -86,9 +91,31 @@ Valid:                                  ; carry set: there is a good Quick Save
     dex : bpl -
     jsr Sum
     cmp.l !QS : bne .no
+    sep #$20
+    jsr Lost : bcc .yes                 ; made in a hunting ground: good only with a save file to take a place from
+    lda.l !QS+10 : jsr File
+    ldy.w #0
+-   lda.l $300002,x : cmp.w FileMark,y : bne .no        ; the signature of a save file
+    inx : iny : cpy.w #8 : bne -
+    rep #$20 : lda.l $300032,x : cmp.w #$0260 : beq .no                    ; X is 8 further: its area. 260 = the opening: never saved since New Game
+.yes
     plb : plp : sec : rtl
 .no
     plb : plp : clc : rtl
+
+Lost:                                   ; carry set: the Quick Save was made in a hunting ground, areas 264-267 (possible up to build 17), or in the
+    rep #$20 : lda.l !QSDATA+$3A        ; Uparupa's cave (up to build 18; see NoSave). A 8 bits after it
+    cmp.w #$0188 : beq .yes
+    cmp.w #$0264 : bcc .no
+    cmp.w #$0268 : bcs .no
+.yes
+    sep #$21 : rts                      ; and carry set
+.no
+    sep #$20 : clc : rts
+
+File:                                   ; A = file as in $1D75 -> X = its place in $30 (the game's own list, C0:3955)
+    rep #$20 : and.w #$00FF : lsr : asl : tax
+    lda.l $C1813C,x : tax : sep #$20 : rts
 
 Write:
     php
@@ -114,13 +141,69 @@ Load:                                   ; and delete it
     ldx.w #!SIZE-2
 -   lda.l !QSDATA,x : sta.l $7E5000,x
     dex #2 : bpl -
+    jsr Lost : bcc .place               ; the party goes on where the save file was made: everything C0:3A4F keeps of the place
+    lda.l !QS+10 : jsr File
+    rep #$20
+    lda.l $30000D,x : sta.l $7E500D
+    lda.l $300018,x : sta.l $7E5018
+    lda.l $30001A,x : sta.l $7E501A
+    lda.l $30001C,x : sta.l $7E501C
+    lda.l $30001E,x : sta.l $7E501E
+    lda.l $30003A,x : sta.l $7E503A
+    lda.l $30003C,x : sta.l $7E503C
+    lda.l $30003E,x : sta.l $7E503E
+    sep #$20
+    lda.l $300017,x : sta.l $7E5017
+    lda.l $300039,x : sta.l $7E5039
+.place
+    rep #$20
     lda.w #$0000 : sta.l !QS : sta.l !QS+2 : sta.l !QS+4
     sep #$20
     lda.l !QS+10 : sta.w $1D75
     lda.b #$00 : sta.l $7EFFFE          ; as after "Game Start"
+    rep #$20 : lda.w #$B0F4 : sta.l !MARK : sep #$20                       ; for Party
     lda.l !QS+11 : ora.b #$80 : sta.w $1D77
     plp
     rtl
+
+Party:                                  ; after a Quick Save the one who led leads again (a save file starts with the first of the line). The first
+    php : sep #$20 : rep #$10           ; of the line may stand where only the other one can walk: in the woods.
+    rep #$20 : lda.l !MARK : cmp.w #$B0F4 : beq .quick
+.usual
+    plp : jml $C35813
+.quick
+    lda.w #$0000 : sta.l !MARK
+    sep #$20
+    lda.b #$03 : pha                    ; $01,s = place, 3-0
+.find
+    lda $01,s : rep #$20 : and.w #$0003 : tax : sep #$20
+    lda.l !QSDATA+$50,x                 ; who walks there
+    ldx.w #3
+-   cmp.l !QSDATA+$54,x : beq .found
+    dex : bpl -
+    pla : bra .usual                    ; not the same four: as from a save file
+.found
+    pha                                 ; $01,s who, $02,s place; X = his place in the line, which is that of his record
+    rep #$20 : txa : asl #6 : clc : adc.w #$003F : tax
+    lda $02,s : and.w #$0003 : asl #6 : adc.w #$003F : tay
+    sep #$20
+    phb : lda.b #$7E : pha : plb
+-   lda.l !QSDATA+$1E0,x : sta.w $51E0,y
+    dex : dey : tya : and.b #$3F : cmp.b #$3F : bne -
+    plb
+    rep #$20 : lda $02,s : and.w #$0003 : tax : sep #$20
+    pla : sta.l $7E5054,x
+    pla : dec : pha : bpl .find
+    pla
+    jsl $C35813
+    phx
+    ldx.w #$00FF                        ; and the line as it was
+-   lda.l !QSDATA+$1E0,x : sta.l $7E51E0,x
+    dex : bpl -
+    ldx.w #3
+-   lda.l !QSDATA+$54,x : sta.l $7E5054,x
+    dex : bpl -
+    plx : plp : rtl
 
 ; ---- questions (the retranslation's font has the colon at ";") ----------------------------------------------------------------
 Frame:                                  ; one frame, windows go on (as $C03817)
@@ -243,9 +326,19 @@ MenuChoice:                             ; A = line; $00 = state = line * 2 + 4, 
     lda.b #$08 : sta $01
     rtl
 
+NoSave:                                 ; carry set: loading would not bring this place back as it was
+    lda.w $0C86 : cmp.b #$07 : beq .no  ; a hunting ground
+    phx : ldx.w $0C99
+    cpx.w #$0188 : beq .area            ; the cave of the Uparupa: loading puts the trap or a scene's things where the party stands, and no step is
+    plx : clc : rts                     ; possible any more (up to build 18)
+.area
+    plx
+.no
+    sec : rts
+
 MayChoose:                              ; carry set: the line $11 can be chosen here
     lda.w $0C86 : cmp.b #$06 : beq .fish
-    cmp.b #$07 : beq .hunt
+    jsr NoSave : bcs .hunt
 .yes
     sec : rtl
 .fish
@@ -259,7 +352,7 @@ MayChoose:                              ; carry set: the line $11 can be chosen 
 
 Grey:                                   ; the lines that cannot be chosen, in grey over the menu's text
     lda.w $0C86 : cmp.b #$06 : beq .fish
-    cmp.b #$07 : beq .hunt
+    jsr NoSave : bcs .hunt
     rtl
 .fish
     ldx.w #$0078 : jsl $C0975B : rtl
@@ -267,7 +360,7 @@ Grey:                                   ; the lines that cannot be chosen, in gr
     ldx.w #$0082 : jsl $C0975B : rtl
 
 GreyAgain:                              ; after the cursor has moved
-    lda.w $0C86 : cmp.b #$06 : beq + : cmp.b #$07 : beq +
+    lda.w $0C86 : cmp.b #$06 : beq + : jsr NoSave : bcs +
     rtl
 +   ldx.w #$0026 : jsl $C0975B : bra Grey
 

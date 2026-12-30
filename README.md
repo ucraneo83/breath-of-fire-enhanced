@@ -23,17 +23,25 @@ In scenes everybody moves exactly as on the SNES, also with B held.
 
 ## State
 
-Not finished. Both games have been played by script from New Game to all their endings: the first to its short and its good one (what that one
-asks for: `docs/PLAY-BOF1.md`), the second to all three. Of the optional parts, the shamans' unions, fishing, hunting,
-the settlers and all fusions were seen in play too, the kitchen in a test copy; every song was compared with the
-original cartridge. Left: a last full audit and a play test by hand. What was tested, and what was not, stands in `docs/`. Both are tested in the snes9x core and in Mesen.
+Not finished: a play test by hand is still to come. What was done so far, by script in the snes9x core:
+
+- Both games were played from New Game to all their endings, in stages: each stage goes on from a saved state of the one before, over builds 11 to 13
+  of the first game and 12 to 17 of the second. Neither game was played in one go on one build, and the latest builds were not played through again.
+- **The player had help:** the heroes' HP were refilled, their attack raised in fights that had to be won, and chance encounters were off most of the
+  time. So this shows that the story, places and scenes work; it says little about how hard the games are. Rewards, encounters, damage, drops and
+  saving were tested apart, without help.
+- Unions, fishing, hunting, settlers and all fusions were seen in play, the kitchen in a test copy; every song was compared with the original cartridge.
+- Quick Save was made and loaded in the areas our saved states reach: 215 of the first game, 193 of the second.
+- Mesen: spot checks only (title, loading, a battle, menus, Quick Save).
+
+What was tested, and what was not, stands in `docs/`; all builds in `docs/BUILDS.md`. What the good ending of the first game asks for: `docs/PLAY-BOF1.md`.
 
 | Game | Build | CRC-32 | Date | |
 |---|---|---|---|---|
-| Breath of Fire | 13 | 37B1E7F1 | 2026-12-29 | latest finished build: the letters of the title ribbon are all equally thick (build 12, 5D90FD28: the two notes only the GBA version shows can be read; a word that stood twice in one message is corrected) |
-| Breath of Fire II | 18 | E64396C1 | 2026-12-30 | latest finished build: **no Quick Save in a hunting ground any more** (up to build 17 the game could be saved there, but after loading there was no way out and the Quick Save was gone); "Save" is grey there and at fishing places. (Build 17, 1085CCFC: the heroes no longer vanish while the command menu is open in a battle, which happened with certain numbers of HP and AP; build 16, 1D737FDF: the letters of the title ribbon are all equally thick; build 15, EE20AE55: a hero turned into a zombie keeps the HP number in the battle window; build 14, ED50BC81: in fights with a moving background it no longer flickers through the window). **Build 12 and before had a serious fault, please replace them** (after a visit to a shop, people showed the Quick Save question instead of their words) |
+| Breath of Fire | 14 | D3F1C3FF | 2026-12-30 | latest build: the shop comparison keeps its numbers in memory nothing else uses |
+| Breath of Fire II | 19 | E8219A21 | 2026-12-30 | latest build, please replace older ones: **Quick Save** no longer leaves the party stuck in the Uparupa's cave (build 18 and before) or in a hunting ground (17 and before); the hero who led leads again after loading |
 
-What you build from this source has other checksums: the questions of Quick Save are in our own words here. Otherwise it is these builds.
+What you build from this source is exactly these builds (since 14 and 19; the older ones had other words in the questions of Quick Save).
 
 ## Building
 
