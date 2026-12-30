@@ -88,5 +88,6 @@ What this project adds was built with Claude, from Anthropic, under the maintain
 
 ## Licence
 
-What this project adds is under the GNU General Public License, version 3 (`LICENSE`), as is the disassembly it was made with. This covers neither the
+What this project adds is licensed under PolyForm Noncommercial 1.0.0; see [LICENSE](LICENSE). Versions published
+before 30 December 2026 were under the GNU General Public License, version 3. The licence covers neither the
 games nor the two fan scripts.
