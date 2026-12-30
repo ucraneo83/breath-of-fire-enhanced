@@ -189,6 +189,11 @@ New scenes: the events (bank `90`, 27 KB) are the same but for those four bytes,
 GBA, both games: menu SAVE, a question (starts on No), then back to the title. There START tells of the
 Quick Save, warns that starting from it deletes it and asks; No leads to the usual menu and keeps it.
 
+Breath of Fire II, found in play on 2026-12-30: the menu also opens in hunting grounds (areas `264`-`267`, `$0C86` = 7) and at fishing places
+(`$0C86` = 6). A save file cannot hold either; a Quick Save made in a hunting ground led into a void after loading. Since build 18 "Save" is grey
+and refused in both. As bird, frog or whale and in the flying town no menu opens; in the woods, fused and on the sea floor (first game) Quick
+Save and loading were tried and are right.
+
 Breath of Fire II (`src/bof2/quicksave.asm`, test `tools/emu/test_quicksave.py 2`):
 - A save file holds the exact map and place (`C0:3A4F`), so the Quick Save is the same block (`7E:5000-5A9F`) with a
   signature, a sum and the number of the file, at `$31:6000`.

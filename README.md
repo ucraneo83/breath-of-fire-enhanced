@@ -24,13 +24,14 @@ In scenes everybody moves exactly as on the SNES, also with B held.
 ## State
 
 Not finished. Both games have been played by script from New Game to all their endings: the first to its short and its good one (what that one
-asks for: `docs/PLAY-BOF1.md`), the second to all three. Optional parts such as hunting, cooking and the shamans are still to be seen in play, and
+asks for: `docs/PLAY-BOF1.md`), the second to all three. Of the optional parts, the shamans' unions, fishing, hunting,
+the settlers and all fusions were seen in play too; cooking is still to come, and
 the sound is still to be compared. What was tested, and what was not, stands in `docs/`. Both are tested in the snes9x core and in Mesen.
 
 | Game | Build | CRC-32 | Date | |
 |---|---|---|---|---|
 | Breath of Fire | 13 | 37B1E7F1 | 2026-12-29 | latest finished build: the letters of the title ribbon are all equally thick (build 12, 5D90FD28: the two notes only the GBA version shows can be read; a word that stood twice in one message is corrected) |
-| Breath of Fire II | 17 | 1085CCFC | 2026-12-29 | latest finished build: the heroes no longer vanish while the command menu is open in a battle, which happened with certain numbers of HP and AP (build 16, 1D737FDF: the letters of the title ribbon are all equally thick; build 15, EE20AE55: a hero turned into a zombie keeps the HP number in the battle window; build 14, ED50BC81: in fights with a moving background it no longer flickers through the window). **Build 12 and before had a serious fault, please replace them** (after a visit to a shop, people showed the Quick Save question instead of their words) |
+| Breath of Fire II | 18 | E64396C1 | 2026-12-30 | latest finished build: **no Quick Save in a hunting ground any more** (up to build 17 the game could be saved there, but after loading there was no way out and the Quick Save was gone); "Save" is grey there and at fishing places. (Build 17, 1085CCFC: the heroes no longer vanish while the command menu is open in a battle, which happened with certain numbers of HP and AP; build 16, 1D737FDF: the letters of the title ribbon are all equally thick; build 15, EE20AE55: a hero turned into a zombie keeps the HP number in the battle window; build 14, ED50BC81: in fights with a moving background it no longer flickers through the window). **Build 12 and before had a serious fault, please replace them** (after a visit to a shop, people showed the Quick Save question instead of their words) |
 
 What you build from this source has other checksums: the questions of Quick Save are in our own words here. Otherwise it is these builds.
 

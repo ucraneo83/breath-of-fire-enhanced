@@ -38,7 +38,17 @@ TitleState:
 
 org $C378D2                             ; ASL / ADC #$04 / STA $00: line number -> menu state
     jsl MenuChoice : rts : nop #3
-org $C378B6 : db $07                    ; the restricted menu lets only Items, Equip and End through
+; $0C86 in the menu: 3 usual, 6 a fishing place (only Items, Equip and End), 7 a hunting ground. A Quick Save made in a hunting ground
+; came back as a usual map: black below, no way out (up to build 17). So no Save there either.
+assert read4($C378A6) == $C90C86AD && read4($C377D0) == $C90C86AD && read4($C378E2) == $C90C86AD, "menu differs"
+org $C378A6
+    jsl MayChoose : db $B0,$14          ; BCS $C378C0
+    lda.b #$12 : jsl $C0A421 : rts
+assert pc() <= $C378C0
+org $C377D0 : jsl Grey : db $80,$08 : nop #8          ; BRA $C377DE
+org $C378E2 : jsl GreyAgain : db $80,$0F : nop #15    ; BRA $C378F7
+org $C098D4 : dw $C7C0                  ; text $82
+org $C5C7C0 : db $2C : dw $0482 : db "Save",$00
 org $C37801 : dw 7                      ; eight lines
 org $C37885 : dw 7
 org $C38A2C : dw 7
@@ -47,6 +57,7 @@ org $C38A88 : jsl SaveState : nop       ; state $10 = End; with our mark set it 
 org $C38A24 : jsl MenuLine              ; the menu comes back on the line it left. Was LDA #$04 (Swch) / STA $11
 
 org $C09878 : dw $C700                    ; in bank C5
+org $C098CA : dw $C780                    ; the grey lines at a fishing or hunting place: "Save" is grey there too
 ; the text and the two windows of the menu: build/fan_text_bof2.asm (tools/fan_base_bof2.py)
 org $C185AC                             ; windows: cell, width, height
 Question:   dw $0442 : db 30,10
@@ -231,6 +242,34 @@ MenuChoice:                             ; A = line; $00 = state = line * 2 + 4, 
     sta $00
     lda.b #$08 : sta $01
     rtl
+
+MayChoose:                              ; carry set: the line $11 can be chosen here
+    lda.w $0C86 : cmp.b #$06 : beq .fish
+    cmp.b #$07 : beq .hunt
+.yes
+    sec : rtl
+.fish
+    lda $11 : beq .yes
+    cmp.b #$02 : beq .yes
+    cmp.b #$07 : beq .yes
+    clc : rtl
+.hunt
+    lda $11 : cmp.b #$06 : bne .yes
+    clc : rtl
+
+Grey:                                   ; the lines that cannot be chosen, in grey over the menu's text
+    lda.w $0C86 : cmp.b #$06 : beq .fish
+    cmp.b #$07 : beq .hunt
+    rtl
+.fish
+    ldx.w #$0078 : jsl $C0975B : rtl
+.hunt
+    ldx.w #$0082 : jsl $C0975B : rtl
+
+GreyAgain:                              ; after the cursor has moved
+    lda.w $0C86 : cmp.b #$06 : beq + : cmp.b #$07 : beq +
+    rtl
++   ldx.w #$0026 : jsl $C0975B : bra Grey
 
 MenuLine:
     lda.w $0E7C : sta $11

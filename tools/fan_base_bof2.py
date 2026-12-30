@@ -19,11 +19,12 @@ opt,menu=text(6),text(19)
 row=b"\x01\x02Dash\x01\x03Normal\x01\x03Auto"                                                      # in the empty line above Done
 assert opt.count(b"\x02\x02\x01\x0B")==1; opt=opt.replace(b"\x02\x02\x01\x0B",b"\x02"+row+b"\x02\x01\x0B")
 k=menu.rindex(b"\x02"); menu=menu[:k]+b"\x02Save"+menu[k:]                                         # above the last line
+grey=text(60); assert grey.endswith(b"\x02Options\x02"); grey+=b"Save"                                           # the lines that cannot be chosen at a fishing or hunting place
 win=lambda x:struct.unpack_from("<HBB",B,0x18440+x)
 (mc,mw,mh),(fc,fw,fh)=win(0x58),win(0x54)
 db=lambda b:"db "+",".join("$%02X"%c for c in b)
 out=["; made by tools/fan_base_bof2.py from the user's ROMs and the user's patch; never publish",
- "org $C5C600",db(opt+b"\0"),"assert pc() <= $C5C700","org $C5C700",db(menu+b"\0"),"assert pc() <= $C5C800",
+ "org $C5C600",db(opt+b"\0"),"assert pc() <= $C5C700","org $C5C700",db(menu+b"\0"),"assert pc() <= $C5C780","org $C5C780",db(grey+b"\0"),"assert pc() <= $C5C800",
  "org $C185A4","MenuWindow: dw $%04X : db %d,%d"%(mc,mw,mh+2),"FigureBox: dw $%04X : db %d,%d"%(fc+0x80,fw,fh-2)]
 # the six items: old record (C7:0000) and the retranslation's own, with a long name (F8:1910)
 ITEMS={0x4F:("Marlin","Marlin",2000),0x59:("E-Bean","Energy Bean",None),0x5A:("M-Bean","Magic Bean",None),0xB0:("SoulArms","Soul Arms",None),0xB1:("SoulSprd","Soul Spread",None),0xB2:("SoulRobe","Soul Robe",None)}
