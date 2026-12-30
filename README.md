@@ -16,7 +16,6 @@ the two fan scripts. You build the games from your own files.
 | Shops | an arrow and the difference to what is worn, under each hero who can wear the thing | the same |
 | Things only the GBA version has | S.Arms, S.Armor, S.Shld, S.Helm as rare finds; the two notes can be read | Marlin, two beans, three Soul pieces: rare finds and one shop |
 | Battle window | as on the SNES | faces and HP / AP bars, made from your own GBA ROM |
-| Title | ENHANCED ribbon in the logo's own colours | the same |
 | Script | "War of the Goddess" by FlamePurge | retranslation by Ryusui and d4s |
 
 In scenes everybody moves exactly as on the SNES, also with B held.
@@ -38,8 +37,8 @@ What was tested, and what was not, stands in `docs/`; all builds in `docs/BUILDS
 
 | Game | Build | CRC-32 | Date | |
 |---|---|---|---|---|
-| Breath of Fire | 15 | BEDDE0D8 | 2026-12-30 | latest build: two slips of the script corrected (build 14, D3F1C3FF: the shop comparison keeps its numbers in memory nothing else uses) |
-| Breath of Fire II | 19 | E8219A21 | 2026-12-30 | latest build, please replace older ones: **Quick Save** no longer leaves the party stuck in the Uparupa's cave (build 18 and before) or in a hunting ground (17 and before); the hero who led leads again after loading |
+| Breath of Fire | 16 | 5BA2B98F | 2026-12-30 | latest build: no ENHANCED ribbon on the title any more, it is the game's own again (build 15, BEDDE0D8: two slips of the script corrected) |
+| Breath of Fire II | 20 | EAC24078 | 2026-12-30 | latest build: no ENHANCED ribbon on the title any more. Please replace builds older than 19 (E8219A21): since that one **Quick Save** no longer leaves the party stuck in the Uparupa's cave (build 18 and before) or in a hunting ground (17 and before); the hero who led leads again after loading |
 
 What you build from this source is exactly these builds (since 14 and 19; the older ones had other words in the questions of Quick Save).
 

@@ -17,7 +17,7 @@ box, running with B, shops that sell up to nine pieces, HP and AP shown in the b
 
 | Part | Now |
 |---|---|
-| balance, dash, drops, ribbon, Quick Save, battle window, faces | `F3:0000`-`F5:FFFF`; hooks as before |
+| balance, dash, drops, Quick Save, battle window, faces | `F3:0000`-`F5:FFFF`; hooks as before |
 | what must be in bank C0 | where the old window texts were, `C0:98D4`-`9CAF` (texts are read from bank C5 only, `C0:976A`); the old button row `C0:2699` |
 | options | a row of its own, "Dash", above Done: state `$0E` of the retranslation's list `C0:FE2C` |
 | Quick Save | line "Save" in its menu text; the two windows of the menu made two lines taller / smaller, `C1:85A4` |
@@ -38,7 +38,7 @@ What was open here (ribbon, drop chances, spells, united heroes, battle scenes, 
 
 ## Build 12 (2026-12-28)
 
-- **Ribbon:** 22 sprites over the retranslation's title (`src/bof2/ribbon.asm`, `tools/ribbon_sprites.py`); that program uses no sprites itself. Step `$1A` loads
+- **Ribbon (taken off again in build 20; its source is in the history up to 85cd7f4):** 22 sprites over the retranslation's title (`src/bof2/ribbon.asm`, `tools/ribbon_sprites.py`); that program uses no sprites itself. Step `$1A` loads
   (`C0:FA43`), steps `$1B`-`$1D` show it (`C0:EE4F`); it rises with the logo (`$34`). Tiles at `$2E00`, colours: the original logo's.
 - **Shop:** `C3:A004` goes through the four members: what is worn = `$7E5016` + place (`C3:F8DF`), who can wear it = byte `D` of the record, dark face = `$30`
   in `$0007`; power = byte `E`. `src/bof2/shop.asm` writes the difference over the lit face (`C3:A079`) and takes it away before "Buy / Sell" (`C3:D6EE`). The text's

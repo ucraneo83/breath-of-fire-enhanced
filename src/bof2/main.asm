@@ -2,7 +2,6 @@
 math pri on                     ; * before +
 incsrc "fan_text.asm"
 incsrc "balance.asm"
-incsrc "ribbon.asm"
 incsrc "battle_window.asm"
 incsrc "dash.asm"
 incsrc "options.asm"
