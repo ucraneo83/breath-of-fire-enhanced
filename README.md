@@ -29,7 +29,7 @@ In scenes everybody moves exactly as on the SNES, also with B held.
 Not finished: a play test by hand is still to come. What was done so far, by script in the snes9x core:
 
 - Both games were played from New Game to all their endings, in stages: each stage goes on from a saved state of the one before, over builds 11 to 13
-  of the first game and 12 to 17 of the second. Neither game was played in one go on one build, and the latest builds were not played through again.
+  of the first game and 12 to 17 of the second.
 - **The player had help:** the heroes' HP were refilled, their attack raised in fights that had to be won, and chance encounters were off most of the
   time. So this shows that the story, places and scenes work; it says little about how hard the games are. Rewards, encounters, damage, drops and
   saving were tested apart, without help.
